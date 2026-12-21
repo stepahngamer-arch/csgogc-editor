@@ -20,13 +20,12 @@
     --contraband: #e8ad4e;
 }
 
-* { 
-    box-sizing: border-box; 
-    margin: 0; 
-    padding: 0; 
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
-/* Кастомный красивый скроллбар */
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: #34414e; border-radius: 4px; }
@@ -35,20 +34,19 @@
 html { height: 100%; background: var(--bg); }
 
 body {
-    height: 100vh; 
-    display: flex; 
+    height: 100vh;
+    display: flex;
     flex-direction: column;
     background: radial-gradient(ellipse at 15% -10%, rgba(120,160,75,.09), transparent 36%), var(--bg);
-    color: var(--text); 
-    font-family: Manrope, sans-serif; 
-    font-size: 14px; 
+    color: var(--text);
+    font-family: Manrope, sans-serif;
+    font-size: 14px;
     overflow: hidden;
 }
 
 button, input, select { font: inherit; color: inherit; outline: none; }
 button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); }
 
-/* --- ШАПКА --- */
 .app-header { flex-shrink: 0; background: rgba(15, 21, 29, 0.94); border-bottom: 1px solid var(--line); z-index: 10; }
 .top-bar { height: 78px; display: flex; align-items: center; gap: 28px; padding: 0 30px; border-bottom: 1px solid var(--line-soft); }
 .brand { display: flex; align-items: center; gap: 12px; min-width: 250px; text-decoration: none; color: inherit; }
@@ -79,25 +77,23 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 .filter-label { color: #aab6c3; font-size: 11px; font-weight: 700; }
 .sub-bar select { appearance: none; background: #111923; border: 1px solid #2b3744; border-radius: 7px; color: #e4edf5; padding: 9px 32px 9px 12px; font-size: 11px; min-width: 190px; cursor: pointer; outline: none; }
 
-/* --- ОСНОВНАЯ ЧАСТЬ --- */
 .main-container { display: flex; flex: 1; min-height: 0; overflow: hidden; }
 .catalog-area { display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; }
 .catalog-meta { height: 44px; display: flex; align-items: center; gap: 9px; padding: 0 30px; color: #91a0af; font: 9px "DM Mono", monospace; border-bottom: 1px solid var(--line-soft); flex-shrink: 0; }
 
 .grid-viewport { flex: 1; min-height: 0; overflow-y: auto; padding: 20px 26px 30px; }
 
-/* --- СЕТКА --- */
-.grid-container { 
-    display: grid; 
-    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); 
-    gap: 14px; 
-    align-content: start; 
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 14px;
+    align-content: start;
     width: 100%;
 }
 
 .skin-card {
     --rarity-color: #5d7183;
-    position: relative; display: flex; flex-direction: column; 
+    position: relative; display: flex; flex-direction: column;
     min-height: 240px; overflow: hidden; border: 1px solid #26323e; border-radius: 11px;
     background: linear-gradient(155deg, #17212b 0%, #10161e 70%);
     cursor: pointer; transition: transform 0.2s, border-color 0.2s;
@@ -106,7 +102,6 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 .skin-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: var(--rarity-color); }
 .skin-card:hover { transform: translateY(-4px); border-color: var(--rarity-color); box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
 
-/* Цвета редкостей */
 .skin-card.rarity-Covert { --rarity-color: var(--covert); }
 .skin-card.rarity-Classified { --rarity-color: var(--classified); }
 .skin-card.rarity-Restricted { --rarity-color: var(--restricted); }
@@ -126,7 +121,6 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 .skin-card .rarity { font: 9px "DM Mono", monospace; color: var(--rarity-color) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .skin-card .type-tag { font: 8px "DM Mono", monospace; background: #202b36; padding: 4px 6px; border-radius: 4px; color: #aab7c3; white-space: nowrap; }
 
-/* --- ПАНЕЛЬ ИНВЕНТАРЯ --- */
 .inventory-panel { width: 340px; display: flex; flex-direction: column; background: #0e141b; border-left: 1px solid var(--line); flex-shrink: 0; }
 .inventory-header { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; }
 .inventory-header h2 { font-size: 20px; }
@@ -150,7 +144,6 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 .btn-danger { background: transparent; color: #8794a1; border: 1px solid #293540; }
 .btn-danger:hover { background: rgba(255,104,116,0.1); color: var(--danger); border-color: rgba(255,104,116,0.4); }
 
-/* --- МОДАЛЬНОЕ ОКНО --- */
 .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(3, 7, 11, 0.8); backdrop-filter: blur(4px); z-index: 1000; justify-content: center; align-items: center; padding: 20px; }
 .modal-overlay.active { display: flex; animation: fadeIn 0.2s ease-out; }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -168,35 +161,34 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 .equip-checkboxes { display: flex; gap: 15px; font-size: 12px; }
 .equip-checkboxes label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
 
-.preview-box { 
-    background: #0b1117; border: 1px solid #273541; border-radius: 8px; 
-    padding: 13px; font: 11px/1.7 "DM Mono", monospace; color: var(--accent); 
-    margin-bottom: 20px; 
-    white-space: pre-wrap; 
-    word-break: break-all; 
+.preview-box {
+    background: #0b1117; border: 1px solid #273541; border-radius: 8px;
+    padding: 13px; font: 11px/1.7 "DM Mono", monospace; color: var(--accent);
+    margin-bottom: 20px;
+    white-space: pre-wrap;
+    word-break: break-all;
     overflow-x: hidden;
 }
 
 .modal-actions { display: flex; justify-content: flex-end; gap: 9px; }
 .modal-actions .btn { padding: 12px 20px; }
 
-/* --- ЭКРАН ЗАГРУЗКИ И АНИМАЦИЯ --- */
-#loading { 
-    position: fixed; 
-    inset: 0; 
-    background: #0b0f14; 
-    display: flex; 
-    flex-direction: column; 
-    justify-content: center; 
-    align-items: center; 
-    z-index: 2000; 
-    transition: opacity 0.3s ease, visibility 0.3s ease; 
+#loading {
+    position: fixed;
+    inset: 0;
+    background: #0b0f14;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
 }
 
-#loading.hidden { 
-    opacity: 0 !important; 
-    visibility: hidden !important; 
-    pointer-events: none !important; 
+#loading.hidden {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
 }
 
 .loading-brand {
@@ -222,20 +214,19 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
     clip-path: polygon(0 0, 100% 0, 100% 72%, 72% 100%, 0 100%);
 }
 
-/* Жесткая фиксация анимации спиннера */
-@keyframes spin { 
-    0% { transform: rotate(0deg); } 
-    100% { transform: rotate(360deg); } 
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
 }
 
-.spinner { 
-    width: 32px; 
-    height: 32px; 
-    border: 2px solid #26323d; 
-    border-top-color: var(--accent); 
-    border-radius: 50%; 
-    animation: spin 0.8s linear infinite !important; 
-    margin-bottom: 15px; 
+.spinner {
+    width: 32px;
+    height: 32px;
+    border: 2px solid #26323d;
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite !important;
+    margin-bottom: 15px;
 }
 
 #loading p {
@@ -243,7 +234,6 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
     font-size: 11px;
 }
 
-/* --- МОБИЛЬНАЯ ВЕРСИЯ --- */
 @media (max-width: 1024px) {
     .inventory-panel { width: 300px; }
     .grid-container { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
@@ -256,13 +246,13 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
     .catalog-toolbar { flex-direction: column; align-items: flex-start; gap: 15px; padding: 15px; }
     .sub-bar { padding: 10px 15px; flex-wrap: wrap; }
     .sub-bar select { flex: 1; }
-    
+
     .main-container { flex-direction: column; overflow: visible; }
     .catalog-area { overflow: visible; }
     .grid-viewport { overflow: visible; padding: 15px; }
-    
+
     .inventory-panel { width: 100%; border-left: none; border-top: 1px solid var(--line); min-height: 400px; }
-    
+
     .modal { padding: 20px; }
     .modal-actions { flex-direction: column-reverse; }
     .modal-actions .btn { width: 100%; }
@@ -274,8 +264,6 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
     .skin-card .img-wrapper { height: 110px; }
     .skin-card .name { font-size: 10px; }
 }
-
-/* --- ДОПОЛНИТЕЛЬНЫЕ ВИЗУАЛЬНЫЕ И АДАПТИВНЫЕ ИСПРАВЛЕНИЯ --- */
 
 html {
     min-height: 100%;
@@ -398,8 +386,6 @@ button:disabled {
     }
 }
 
-/* --- ПОПРАВКИ ПОД АКТУАЛЬНУЮ HTML-РАЗМЕТКУ --- */
-
 .eyebrow {
     color: var(--accent);
     font: 9px "DM Mono", monospace;
@@ -500,6 +486,26 @@ button:disabled {
     border-color: #536475;
 }
 
+/* Кнопка импорта */
+.inventory-actions .btn-secondary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 11px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.button-icon-small {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    line-height: 1;
+}
+
 .load-more-container {
     display: flex;
     justify-content: center;
@@ -564,6 +570,50 @@ button:disabled {
     font: 8px "DM Mono", monospace;
     letter-spacing: 0.8px;
     white-space: nowrap;
+}
+
+/* Ряд Wear + Float */
+.wear-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+    align-items: flex-end;
+}
+
+.wear-row .wear-field {
+    flex: 1;
+    margin-bottom: 0;
+    min-width: 0;
+}
+
+.wear-row .float-field {
+    flex: 0 0 130px;
+    min-width: 0;
+}
+
+.wear-row .float-field input {
+    width: 100%;
+    background: #0b1117;
+    border: 1px solid #273541;
+    border-radius: 7px;
+    color: var(--accent);
+    padding: 12px;
+    outline: none;
+    transition: 0.2s;
+    font-family: "DM Mono", monospace;
+    font-size: 12px;
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.wear-row .float-field input::-webkit-outer-spin-button,
+.wear-row .float-field input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.wear-row .float-field input:focus {
+    border-color: var(--accent);
 }
 
 .preview-label {
@@ -647,6 +697,13 @@ button:disabled {
     }
     .modal-divider {
         margin-bottom: 16px;
+    }
+    .wear-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .wear-row .float-field {
+        flex: 1 1 auto;
     }
 }
 
