@@ -49,7 +49,12 @@
                     <button class="tab-btn" data-tab="gloves">Перчатки</button>
                     <button class="tab-btn" data-tab="agents">Агенты</button>
                     <button class="tab-btn" data-tab="stickers">Наклейки</button>
+                    <button class="tab-btn" data-tab="graffiti">Граффити</button>
+                    <button class="tab-btn" data-tab="patches">Нашивки</button>
+                    <button class="tab-btn" data-tab="medals">Медали</button>
+                    <button class="tab-btn" data-tab="music">Музыка</button>
                     <button class="tab-btn" data-tab="crates">Кейсы</button>
+                    <button class="tab-btn" data-tab="keys">Ключи</button>
                 </div>
             </div>
         </div>
@@ -95,6 +100,11 @@
                     </span>
                     <span class="button-arrow">→</span>
                 </button>
+                <button class="btn btn-secondary" id="importBtn">
+                    <span class="button-icon-small">📂</span>
+                    <span>Загрузить inventory.txt</span>
+                </button>
+                <input type="file" id="importFile" accept=".txt" hidden>
                 <button class="btn btn-danger" id="clearBtn"><span>✕</span> Очистить всё</button>
             </div>
         </aside>
@@ -107,15 +117,21 @@
             <div class="modal-divider"></div>
 
             <div id="weaponSettings">
-                <div class="wear-field">
-                    <label>Износ (Wear) <span>FLOAT VALUE</span></label>
-                    <select id="wearSelect">
-                        <option value="Factory New">Factory New</option>
-                        <option value="Minimal Wear">Minimal Wear</option>
-                        <option value="Field-Tested" selected>Field-Tested</option>
-                        <option value="Well-Worn">Well-Worn</option>
-                        <option value="Battle-Scarred">Battle-Scarred</option>
-                    </select>
+                <div class="wear-row">
+                    <div class="wear-field">
+                        <label>Износ (Wear) <span>PRESET</span></label>
+                        <select id="wearSelect">
+                            <option value="Factory New">Factory New</option>
+                            <option value="Minimal Wear">Minimal Wear</option>
+                            <option value="Field-Tested" selected>Field-Tested</option>
+                            <option value="Well-Worn">Well-Worn</option>
+                            <option value="Battle-Scarred">Battle-Scarred</option>
+                        </select>
+                    </div>
+                    <div class="wear-field float-field">
+                        <label>Float <span>0 – 1</span></label>
+                        <input type="number" id="floatInput" step="0.0001" min="0" max="1" placeholder="0.2650">
+                    </div>
                 </div>
 
                 <div class="input-group checkbox-group">
@@ -130,7 +146,9 @@
                     <label>Свое название (Name Tag)</label>
                     <input type="text" id="customNameInput" placeholder="Оставьте пустым для стандартного" maxlength="20">
                 </div>
+            </div>
 
+            <div id="equipSettings">
                 <div class="input-group">
                     <label>Экипировать</label>
                     <div class="equip-checkboxes">
