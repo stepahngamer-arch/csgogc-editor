@@ -1,4 +1,4 @@
-# CS:GO GC Inventory Editor (`csgogs-editor`)
+# CS:GO GC Inventory Editor (`csgogc-editor`)
 
 **csgogs-editor** — это бесплатный онлайн-редактор инвентаря для мода **csgo_gc** (CS:GO IS). 
 Инструмент позволяет легко и быстро создавать файлы `inventory.txt` без необходимости вручную писать код KeyValues. 
