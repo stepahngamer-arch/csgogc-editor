@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>csgogc-editor — Редактор инвентаря КС ГО (CS:GO GC Inventory Editor)</title>
+    <title>csgogc-editor — Редактор инвентаря</title>
     <meta name="description" content="Бесплатный онлайн редактор инвентаря csgogc-editor для КС ГО (CS:GO Legacy, мод csgo_gc): скины, ножи, перчатки, агенты, наклейки, музыка, Float, StatTrak и генератор inventory.txt.">
     <link rel="canonical" href="https://github.io">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23c7f36b'/><text x='50' y='55' font-family='Arial,sans-serif' font-size='45' font-weight='bold' fill='%23111b0a' text-anchor='middle' dominant-baseline='middle'>GC</text></svg>">
@@ -39,10 +39,15 @@
 
         <div class="catalog-toolbar">
             <div class="section-heading">
-                <div class="eyebrow">CATALOG / 01</div>
                 <h1>Каталог <span>предметов</span></h1>
-                <p>Онлайн редактор инвентаря КС ГО (csgogc-editor) для мода csgo_gc — выберите предмет и настройте параметры для экспорта в inventory.txt</p>
+
+                <label class="legacy-toggle" for="legacyOnlyToggle">
+                    <input type="checkbox" id="legacyOnlyToggle" checked>
+                    <span>Только предметы CS:GO (скрыть CS2)</span>
+                    <span class="legacy-count" id="legacyCount"></span>
+                </label>
             </div>
+
             <div class="tabs-wrap">
                 <div class="tabs" id="tabContainer">
                     <button class="tab-btn active" data-tab="skins">Скины</button>
@@ -135,6 +140,16 @@
                     </div>
                 </div>
 
+                <div class="wear-row" id="seedRow">
+                    <div class="wear-field seed-field">
+                        <label>Паттерн (Paint Seed) <span>0 – 1000</span></label>
+                        <input type="number" id="seedInput" step="1" min="0" max="1000" placeholder="0" value="0">
+                    </div>
+                    <div class="seed-actions">
+                        <button type="button" class="btn btn-secondary btn-mini" id="randomSeedBtn">Случайный</button>
+                    </div>
+                </div>
+
                 <div class="input-group checkbox-group">
                     <label>
                         <input type="checkbox" id="statTrakCheck">
@@ -149,13 +164,19 @@
                 </div>
             </div>
 
-            <div id="equipSettings">
-                <div class="input-group">
-                    <label>Экипировать</label>
-                    <div class="equip-checkboxes">
-                        <label><input type="checkbox" id="equipCT"> CT</label>
-                        <label><input type="checkbox" id="equipT"> T</label>
+            <div id="stickerSettings">
+                <div class="sticker-section-head">
+                    <span>Наклейки (Stickers)</span>
+                    <small>Слоты 1–4</small>
+                </div>
+                <div class="sticker-grid" id="stickerGrid"></div>
+                <div class="sticker-picker" id="stickerPicker" hidden>
+                    <div class="sticker-picker-head">
+                        <span id="stickerPickerTitle">Выберите наклейку</span>
+                        <button type="button" class="sticker-picker-close" id="stickerPickerClose" title="Закрыть">✕</button>
                     </div>
+                    <input type="text" id="stickerPickerSearch" class="sticker-picker-search" placeholder="Поиск наклейки..." autocomplete="off">
+                    <div class="sticker-picker-list" id="stickerPickerList"></div>
                 </div>
             </div>
 
