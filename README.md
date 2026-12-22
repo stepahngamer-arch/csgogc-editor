@@ -5,7 +5,7 @@
 
 Проект создан как альтернатива ручному редактированию конфигов в блокноте и помогает избежать ошибок, которые приводят к вылетам игры.
 
-🌐 **Ссылка на онлайн-редактор:** [https://stepahngamer-arch.github.io/csgogs-editor/](https://stepahngamer-arch.github.io/csgogs-editor/)
+🌐 **Ссылка на онлайн-редактор:** [https://stepahngamer-arch.github.io/csgogs-editor/](https://stepahngamer-arch.github.io/csgogc-editor/)
 
 ## 🚀 Основные возможности
 * **Полная база предметов:** Поддержка всех скинов, ножей, перчаток, агентов и кейсов.
@@ -16,7 +16,7 @@
 * **Удобный интерфейс:** Анимация загрузки и адаптация под мобильные устройства.
 
 ## 🛠 Как использовать
-1. Откройте сайт: [https://stepahngamer-arch.github.io/csgogs-editor/](https://stepahngamer-arch.github.io/csgogs-editor/)
+1. Откройте сайт: [https://stepahngamer-arch.github.io/csgogs-editor/](https://stepahngamer-arch.github.io/csgogc-editor/)
 2. Выберите нужные предметы из каталога.
 3. Настройте параметры (степень износа, StatTrak, имя) и нажмите «Добавить».
 4. Нажмите «Скачать inventory.txt».
